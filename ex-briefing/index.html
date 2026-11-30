@@ -1,36 +1,211 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090b" id="themeColor">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('ex-theme');
+        if (t !== 'light' && t !== 'dark') t = 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
   <title>EX 차트 - AI 시그널 & 신개념 크립토 네비게이션</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&family=Pretendard:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --primary: #1e40af;       /* 신뢰의 로열 블루 */
-      --primary-light: #3b82f6; /* 생동감 있는 스카이 블루 */
-      --primary-soft: #eff6ff;  /* 연한 블루 배경 */
-      --accent: #10b981;        /* 안정감 있는 그린 (롱/상승 신호) */
-      --accent-red: #ef4444;    /* 하락/주의 레드 (숏 신호) */
-      --text-main: #0f172a;     /* 짙은 차콜 */
-      --text-sub: #475569;      /* 부드러운 그레이 */
-      --text-muted: #94a3b8;    /* 연한 안내 텍스트 */
-      --bg-main: #f8fafc;       /* 깨끗한 연회색 배경 */
-      --bg-white: #ffffff;      /* 순백색 카드 */
-      --border: #e2e8f0;        /* 얇은 경계선 */
+    :root,
+    html[data-theme="dark"] {
+      --ink: #09090b;
+      --ink-2: #111114;
+      --ink-3: #18181c;
+      --paper: #f4f1eb;
+      --paper-2: #eae5dc;
+      --orange: #ff6a1a;
+      --orange-2: #ff8d43;
+      --orange-3: #d94e00;
+      --green: #22d98b;
+      --green2: #22d98b;
+      --blue: #8a847c;
+      --gold: #ffb020;
+      --purple: #c8c3bc;
+      --red: #ff4d5e;
+      --amber: #ffb020;
+      --on-primary: #190b03;
+      --bg: #09090b;
+      --bg2: #111114;
+      --panel: #111114;
+      --panel2: #18181c;
+      --panel3: #18181c;
+      --line: rgba(255, 255, 255, 0.12);
+      --line2: rgba(255, 255, 255, 0.18);
+      --txt: #f7f4ef;
+      --sub: #a6a19a;
+      --muted: #a6a19a;
+      --primary: #ff6a1a;
+      --primary-light: #ff8d43;
+      --primary-soft: rgba(255, 106, 26, 0.12);
+      --accent: #ff6a1a;
+      --accent-red: #ff4d5e;
+      --text-main: #f7f4ef;
+      --text-sub: #a6a19a;
+      --text-muted: #8a847c;
+      --bg-main: #09090b;
+      --bg-white: #111114;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --bg-soft: #18181c;
+      --bg-softer: #1c1c20;
+      --bg-input: #18181c;
+      --chip-border: rgba(255, 106, 26, 0.35);
+      --header-bg: rgba(9, 9, 11, 0.82);
+      --hero-bg:
+        radial-gradient(ellipse at 82% 24%, rgba(255, 106, 26, 0.15), transparent 46%),
+        radial-gradient(ellipse at 8% 78%, rgba(255, 106, 26, 0.055), transparent 42%),
+        #09090b;
+      --grad-primary: #ff6a1a;
+      --grad-highlight: #ff6a1a;
+      --grad-banner: #111114;
+      --grad-cta: #111114;
+      --grad-current: linear-gradient(180deg, rgba(255, 106, 26, 0.14) 0%, #111114 100%);
+      --grad-results: #18181c;
+      --grad-gold: #ffb020;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.55);
+      --shadow-primary: 0 12px 32px rgba(255, 106, 26, 0.22);
+      --shadow-primary-lg: 0 16px 38px rgba(255, 106, 26, 0.32);
+      --shadow-gold: 0 10px 20px rgba(255, 176, 32, 0.22);
+      --focus-ring: 0 0 0 3px rgba(255, 106, 26, 0.18);
+      --chip-border-soft: rgba(255, 106, 26, 0.2);
+      --fail-bg: rgba(255, 77, 94, 0.10);
+      --fail-border: rgba(255, 77, 94, 0.32);
+      --fail-badge-bg: rgba(255, 77, 94, 0.16);
+      --fail-text: #ffb0b6;
+      --fail-title: #ff4d5e;
+      --success-bg: rgba(34, 217, 139, 0.10);
+      --success-border: rgba(34, 217, 139, 0.32);
+      --success-badge-bg: rgba(34, 217, 139, 0.16);
+      --success-text: #9eebc8;
+      --success-title: #22d98b;
+      --soft-blue-bg: rgba(255, 255, 255, 0.06);
+      --soft-green-bg: rgba(34, 217, 139, 0.12);
+      --soft-purple-bg: rgba(255, 255, 255, 0.06);
+      --banner-muted: #a6a19a;
+      --cta-glow: rgba(255, 106, 26, 0.20);
+      --toggle-bg: rgba(17, 17, 20, 0.92);
+      --media-red-bg: rgba(255, 77, 94, 0.16);
+      --media-red-text: #ff4d5e;
+      --media-blue-bg: rgba(255, 255, 255, 0.08);
+      --media-blue-text: #c8c3bc;
+      --media-green-bg: rgba(34, 217, 139, 0.16);
+      --media-green-text: #22d98b;
       --radius: 16px;
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 10px 25px -5px rgba(30, 64, 175, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
-      --shadow-lg: 0 20px 35px -10px rgba(30, 64, 175, 0.12), 0 10px 15px -5px rgba(0, 0, 0, 0.04);
+      color-scheme: dark;
     }
+
+    html[data-theme="light"] {
+      --ink: #f4f1eb;
+      --ink-2: #eae5dc;
+      --ink-3: #ffffff;
+      --paper: #f4f1eb;
+      --paper-2: #eae5dc;
+      --orange: #ff6a1a;
+      --orange-2: #ff8d43;
+      --orange-3: #d94e00;
+      --green: #129e6d;
+      --green2: #129e6d;
+      --blue: #6d675f;
+      --gold: #d94e00;
+      --purple: #6d675f;
+      --red: #e03b4c;
+      --amber: #d99400;
+      --on-primary: #190b03;
+      --bg: #f4f1eb;
+      --bg2: #eae5dc;
+      --panel: #ffffff;
+      --panel2: #f6f2ec;
+      --panel3: #eae5dc;
+      --line: rgba(23, 20, 17, 0.14);
+      --line2: rgba(23, 20, 17, 0.20);
+      --txt: #171411;
+      --sub: #6d675f;
+      --muted: #6d675f;
+      --primary: #d94e00;
+      --primary-light: #ff6a1a;
+      --primary-soft: rgba(255, 106, 26, 0.12);
+      --accent: #ff6a1a;
+      --accent-red: #e03b4c;
+      --text-main: #171411;
+      --text-sub: #6d675f;
+      --text-muted: #8a847c;
+      --bg-main: #f4f1eb;
+      --bg-white: #ffffff;
+      --border: rgba(23, 20, 17, 0.14);
+      --border-strong: rgba(23, 20, 17, 0.20);
+      --bg-soft: #f6f2ec;
+      --bg-softer: #eae5dc;
+      --bg-input: #f6f2ec;
+      --chip-border: rgba(217, 78, 0, 0.35);
+      --header-bg: rgba(244, 241, 235, 0.92);
+      --hero-bg:
+        radial-gradient(ellipse at 82% 24%, rgba(255, 106, 26, 0.12), transparent 46%),
+        radial-gradient(ellipse at 8% 78%, rgba(255, 106, 26, 0.05), transparent 42%),
+        #f4f1eb;
+      --grad-primary: #ff6a1a;
+      --grad-highlight: #d94e00;
+      --grad-banner: #171411;
+      --grad-cta: #171411;
+      --grad-current: linear-gradient(180deg, rgba(255, 106, 26, 0.12) 0%, #ffffff 100%);
+      --grad-results: #f6f2ec;
+      --grad-gold: #ffb020;
+      --shadow-sm: 0 2px 8px rgba(23, 20, 17, 0.06);
+      --shadow-md: 0 16px 40px rgba(23, 20, 17, 0.08);
+      --shadow-lg: 0 20px 35px rgba(23, 20, 17, 0.10);
+      --shadow-primary: 0 12px 32px rgba(255, 106, 26, 0.22);
+      --shadow-primary-lg: 0 16px 38px rgba(255, 106, 26, 0.32);
+      --shadow-gold: 0 10px 20px rgba(217, 148, 0, 0.20);
+      --focus-ring: 0 0 0 3px rgba(255, 106, 26, 0.18);
+      --chip-border-soft: rgba(255, 106, 26, 0.22);
+      --fail-bg: #fdecee;
+      --fail-border: #f8c9ce;
+      --fail-badge-bg: #f8c9ce;
+      --fail-text: #8a1e28;
+      --fail-title: #e03b4c;
+      --success-bg: #e8f8f0;
+      --success-border: #b7e9d1;
+      --success-badge-bg: #b7e9d1;
+      --success-text: #0f5c3d;
+      --success-title: #129e6d;
+      --soft-blue-bg: rgba(23, 20, 17, 0.06);
+      --soft-green-bg: rgba(18, 158, 109, 0.12);
+      --soft-purple-bg: rgba(23, 20, 17, 0.06);
+      --banner-muted: #a6a19a;
+      --cta-glow: rgba(255, 106, 26, 0.18);
+      --toggle-bg: rgba(255, 255, 255, 0.92);
+      --media-red-bg: #fdecee;
+      --media-red-text: #e03b4c;
+      --media-blue-bg: #f3eee8;
+      --media-blue-text: #6d675f;
+      --media-green-bg: #e8f8f0;
+      --media-green-text: #129e6d;
+      --radius: 16px;
+      color-scheme: light;
+    }
+
+
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Noto Sans KR', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -46,7 +221,7 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.92);
+      background: var(--header-bg);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 14px 24px;
@@ -73,8 +248,8 @@
     }
 
     .logo-badge {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: white;
+      background: var(--grad-primary);
+      color: var(--on-primary);
       font-size: 11px;
       font-weight: 700;
       padding: 3px 8px;
@@ -93,25 +268,25 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: linear-gradient(135deg, #1e40af, #3b82f6);
-      color: white;
+      background: var(--grad-primary);
+      color: var(--on-primary);
       font-size: 14px;
       font-weight: 700;
       padding: 9px 18px;
       border-radius: 9999px;
       border: none;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      box-shadow: var(--shadow-primary);
       transition: all 0.2s ease;
     }
 
     .btn-ppt-mode:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+      box-shadow: var(--shadow-primary-lg);
     }
 
     .btn-cta-header {
-      background: #f1f5f9;
+      background: var(--bg-soft);
       color: var(--text-main);
       font-size: 14px;
       font-weight: 600;
@@ -123,7 +298,7 @@
     }
 
     .btn-cta-header:hover {
-      background: #e2e8f0;
+      background: var(--bg-softer);
     }
 
     /* 공통 레이아웃 */
@@ -148,7 +323,7 @@
       padding: 6px 14px;
       border-radius: 9999px;
       margin-bottom: 16px;
-      border: 1px solid rgba(59, 130, 246, 0.2);
+      border: 1px solid var(--chip-border-soft);
     }
 
     .section-title {
@@ -172,16 +347,32 @@
     .hero {
       padding: 100px 0 80px;
       text-align: center;
-      background: radial-gradient(circle at 50% 20%, #eff6ff 0%, #f8fafc 70%);
+      background: var(--hero-bg);
       position: relative;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .55;
+      background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 55% 42%, #000 15%, transparent 78%);
+      mask-image: radial-gradient(ellipse 75% 65% at 55% 42%, #000 15%, transparent 78%);
+    }
+    html[data-theme="light"] .hero::before {
+      background-image: linear-gradient(rgba(23,20,17,.06) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(23,20,17,.06) 1px, transparent 1px);
     }
 
     .hero-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #ffffff;
-      border: 1px solid #bfdbfe;
+      background: var(--bg-white);
+      border: 1px solid var(--chip-border);
       padding: 8px 18px;
       border-radius: 9999px;
       font-size: 14px;
@@ -216,7 +407,7 @@
     }
 
     .hero h1 .highlight {
-      background: linear-gradient(120deg, #1d4ed8, #2563eb 50%, #0284c7);
+      background: var(--grad-highlight);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -239,14 +430,14 @@
     }
 
     .btn-primary-hero {
-      background: linear-gradient(135deg, #1e40af, #2563eb);
-      color: white;
+      background: var(--grad-primary);
+      color: var(--on-primary);
       font-size: 17px;
       font-weight: 700;
       padding: 16px 36px;
       border-radius: 12px;
       text-decoration: none;
-      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
+      box-shadow: var(--shadow-primary);
       transition: all 0.25s ease;
       border: none;
       cursor: pointer;
@@ -254,11 +445,11 @@
 
     .btn-primary-hero:hover {
       transform: translateY(-3px);
-      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.45);
+      box-shadow: var(--shadow-primary-lg);
     }
 
     .btn-secondary-hero {
-      background: white;
+      background: var(--bg-white);
       color: var(--text-main);
       font-size: 17px;
       font-weight: 600;
@@ -272,8 +463,8 @@
     }
 
     .btn-secondary-hero:hover {
-      background: #f1f5f9;
-      border-color: #cbd5e1;
+      background: var(--bg-soft);
+      border-color: var(--border-strong);
     }
 
     /* 히어로 보증 3요소 */
@@ -283,11 +474,11 @@
       gap: 20px;
       max-width: 900px;
       margin: 0 auto;
-      background: white;
+      background: var(--bg-white);
       padding: 24px 30px;
       border-radius: 20px;
       box-shadow: var(--shadow-md);
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border);
       text-align: left;
     }
 
@@ -332,7 +523,7 @@
     }
 
     .history-card {
-      background: white;
+      background: var(--bg-white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px 16px;
@@ -343,7 +534,7 @@
 
     .history-card.current {
       border: 2px solid var(--primary-light);
-      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+      background: var(--grad-current);
       transform: translateY(-8px);
       box-shadow: var(--shadow-md);
     }
@@ -355,7 +546,7 @@
       left: 50%;
       transform: translateX(-50%);
       background: var(--primary);
-      color: white;
+      color: var(--on-primary);
       font-size: 10px;
       font-weight: 800;
       padding: 3px 10px;
@@ -400,13 +591,13 @@
     }
 
     .card-fail {
-      background: #fef2f2;
-      border: 1px solid #fee2e2;
+      background: var(--fail-bg);
+      border: 1px solid var(--fail-border);
     }
 
     .card-success {
-      background: #f0fdf4;
-      border: 1px solid #dcfce7;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
       box-shadow: var(--shadow-md);
     }
 
@@ -419,8 +610,8 @@
       margin-bottom: 16px;
     }
 
-    .badge-fail { background: #fee2e2; color: #b91c1c; }
-    .badge-success { background: #dcfce7; color: #15803d; }
+    .badge-fail { background: var(--fail-badge-bg); color: var(--fail-title); }
+    .badge-success { background: var(--success-badge-bg); color: var(--success-title); }
 
     .contrast-card h3 {
       font-size: 22px;
@@ -428,8 +619,8 @@
       margin-bottom: 16px;
     }
 
-    .card-fail h3 { color: #991b1b; }
-    .card-success h3 { color: #166534; }
+    .card-fail h3 { color: var(--fail-title); }
+    .card-success h3 { color: var(--success-title); }
 
     .contrast-list {
       list-style: none;
@@ -446,8 +637,8 @@
       line-height: 1.5;
     }
 
-    .card-fail li { color: #7f1d1d; }
-    .card-success li { color: #14532d; font-weight: 500; }
+    .card-fail li { color: var(--fail-text); }
+    .card-success li { color: var(--success-text); font-weight: 500; }
 
     /* 4. AI 네비게이션 & 시그널 핵심 */
     .features-grid {
@@ -458,7 +649,7 @@
     }
 
     .feature-card {
-      background: white;
+      background: var(--bg-white);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 32px 24px;
@@ -469,7 +660,7 @@
     .feature-card:hover {
       transform: translateY(-6px);
       box-shadow: var(--shadow-md);
-      border-color: #cbd5e1;
+      border-color: var(--border-strong);
     }
 
     .feature-icon-wrapper {
@@ -483,9 +674,9 @@
       margin-bottom: 20px;
     }
 
-    .feature-icon-blue { background: #eff6ff; color: #2563eb; }
-    .feature-icon-green { background: #ecfdf5; color: #10b981; }
-    .feature-icon-purple { background: #faf5ff; color: #9333ea; }
+    .feature-icon-blue { background: var(--soft-blue-bg); color: var(--blue); }
+    .feature-icon-green { background: var(--soft-green-bg); color: var(--accent); }
+    .feature-icon-purple { background: var(--soft-purple-bg); color: var(--purple); }
 
     .feature-card h3 {
       font-size: 20px;
@@ -502,8 +693,9 @@
 
     /* 5. 100% 안전 구조 강조 섹션 */
     .safety-banner {
-      background: linear-gradient(135deg, #1e3a8a, #1e40af);
-      color: white;
+      background: var(--grad-banner);
+      color: #f7f4ef;
+      border: 1px solid var(--line2);
       border-radius: 24px;
       padding: 50px 40px;
       box-shadow: var(--shadow-lg);
@@ -523,7 +715,7 @@
 
     .safety-content p {
       font-size: 16px;
-      color: #bfdbfe;
+      color: var(--banner-muted);
       margin-bottom: 24px;
       line-height: 1.6;
     }
@@ -547,7 +739,7 @@
     }
 
     .safety-badge-shield {
-      background: white;
+      background: var(--bg-white);
       border-radius: 20px;
       padding: 30px 24px;
       color: var(--text-main);
@@ -575,7 +767,7 @@
 
     /* 6. 복리의 마법 인터랙티브 계산기 */
     .compound-calc-wrapper {
-      background: white;
+      background: var(--bg-white);
       border-radius: 24px;
       border: 1px solid var(--border);
       padding: 40px;
@@ -613,7 +805,7 @@
       font-weight: 700;
       border: 1px solid var(--border);
       border-radius: 10px;
-      background: #f8fafc;
+      background: var(--bg-input);
       color: var(--text-main);
       outline: none;
       transition: all 0.2s;
@@ -621,8 +813,8 @@
 
     .input-row input:focus {
       border-color: var(--primary-light);
-      background: white;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+      background: var(--bg-white);
+      box-shadow: var(--focus-ring);
     }
 
     .input-unit {
@@ -639,7 +831,7 @@
     }
 
     .btn-seed-chip {
-      background: #f1f5f9;
+      background: var(--bg-soft);
       border: 1px solid var(--border);
       font-size: 12px;
       font-weight: 600;
@@ -650,12 +842,12 @@
     }
 
     .btn-seed-chip:hover {
-      background: #e2e8f0;
+      background: var(--bg-softer);
       color: var(--text-main);
     }
 
     .calc-results {
-      background: linear-gradient(145deg, #f8fafc, #f1f5f9);
+      background: var(--grad-results);
       border-radius: 18px;
       padding: 30px;
       border: 1px solid var(--border);
@@ -674,8 +866,9 @@
     }
 
     .result-big-number {
+      font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
       font-size: 38px;
-      font-weight: 900;
+      font-weight: 800;
       color: var(--primary);
       margin-bottom: 6px;
       letter-spacing: -1px;
@@ -722,7 +915,7 @@
     }
 
     .media-card {
-      background: white;
+      background: var(--bg-white);
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
@@ -743,8 +936,8 @@
     }
 
     .media-tag {
-      background: #fee2e2;
-      color: #dc2626;
+      background: var(--media-red-bg);
+      color: var(--media-red-text);
       font-size: 11px;
       font-weight: 700;
       padding: 3px 8px;
@@ -778,7 +971,7 @@
     }
 
     .slide-thumb-card {
-      background: white;
+      background: var(--bg-white);
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -798,7 +991,7 @@
       height: 140px;
       object-fit: cover;
       display: block;
-      background: #f1f5f9;
+      background: var(--bg-soft);
     }
 
     .slide-thumb-caption {
@@ -813,8 +1006,9 @@
 
     /* 9. 전체 CTA 섹션 (사용자 요구 2번: 전부 다 반영) */
     .cta-final {
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      color: white;
+      background: var(--grad-cta);
+      color: #f7f4ef;
+      border: 1px solid var(--line2);
       border-radius: 28px;
       padding: 70px 40px;
       text-align: center;
@@ -831,7 +1025,7 @@
       transform: translateX(-50%);
       width: 600px;
       height: 300px;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%);
+      background: radial-gradient(circle, var(--cta-glow) 0%, transparent 70%);
       pointer-events: none;
     }
 
@@ -844,7 +1038,7 @@
 
     .cta-final p.lead-cta {
       font-size: 18px;
-      color: #94a3b8;
+      color: var(--banner-muted);
       max-width: 640px;
       margin: 0 auto 36px;
     }
@@ -857,14 +1051,14 @@
     }
 
     .btn-cta-gold {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: white;
+      background: var(--grad-gold);
+      color: var(--on-primary);
       font-size: 16px;
       font-weight: 800;
       padding: 16px 28px;
       border-radius: 12px;
       text-decoration: none;
-      box-shadow: 0 10px 20px rgba(217, 119, 6, 0.3);
+      box-shadow: var(--shadow-gold);
       border: none;
       cursor: pointer;
       transition: all 0.2s;
@@ -872,18 +1066,18 @@
 
     .btn-cta-gold:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 26px rgba(217, 119, 6, 0.4);
+      box-shadow: 0 14px 26px rgba(201, 138, 0, 0.35);
     }
 
     .btn-cta-blue {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: white;
+      background: var(--grad-primary);
+      color: var(--on-primary);
       font-size: 16px;
       font-weight: 800;
       padding: 16px 28px;
       border-radius: 12px;
       text-decoration: none;
-      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+      box-shadow: var(--shadow-primary);
       border: none;
       cursor: pointer;
       transition: all 0.2s;
@@ -891,7 +1085,7 @@
 
     .btn-cta-blue:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 26px rgba(37, 99, 235, 0.4);
+      box-shadow: var(--shadow-primary-lg);
     }
 
     .btn-cta-kakao {
@@ -915,7 +1109,7 @@
 
     /* 푸터 */
     footer {
-      background: #ffffff;
+      background: var(--bg-white);
       border-top: 1px solid var(--border);
       padding: 40px 0;
       color: var(--text-muted);
@@ -938,7 +1132,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: #090d16;
+      background: #09090b;
       z-index: 99999;
       flex-direction: column;
       color: white;
@@ -953,7 +1147,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 14px 24px;
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(5, 7, 11, 0.88);
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
@@ -964,8 +1158,8 @@
     }
 
     .ppt-counter {
-      background: rgba(59, 130, 246, 0.25);
-      color: #93c5fd;
+      background: rgba(255, 106, 26, 0.18);
+      color: #ff6a1a;
       padding: 4px 12px;
       border-radius: 9999px;
       font-size: 13px;
@@ -1008,7 +1202,7 @@
       max-width: 1200px;
       width: 100%;
       height: 85vh;
-      background: #0f172a;
+      background: #111114;
       border-radius: 16px;
       overflow: hidden;
       display: flex;
@@ -1039,7 +1233,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      background: #111827;
+      background: #18181c;
       border-left: 1px solid rgba(255, 255, 255, 0.08);
       overflow-y: auto;
     }
@@ -1047,7 +1241,7 @@
     .ppt-slide-tag {
       font-size: 13px;
       font-weight: 800;
-      color: #60a5fa;
+      color: #ff6a1a;
       letter-spacing: 1px;
       margin-bottom: 12px;
       text-transform: uppercase;
@@ -1057,13 +1251,13 @@
       font-size: 30px;
       font-weight: 800;
       line-height: 1.3;
-      color: #f8fafc;
+      color: #f7f4ef;
       margin-bottom: 20px;
     }
 
     .ppt-slide-text-side p.desc {
       font-size: 16px;
-      color: #cbd5e1;
+      color: #a6a19a;
       line-height: 1.7;
       margin-bottom: 24px;
     }
@@ -1078,7 +1272,7 @@
     .ppt-key-takeaways h4 {
       font-size: 14px;
       font-weight: 700;
-      color: #38bdf8;
+      color: #c8c3bc;
       margin-bottom: 10px;
     }
 
@@ -1091,7 +1285,7 @@
 
     .ppt-key-takeaways li {
       font-size: 14px;
-      color: #94a3b8;
+      color: #a6a19a;
       display: flex;
       align-items: flex-start;
       gap: 8px;
@@ -1099,7 +1293,7 @@
 
     .ppt-key-takeaways li::before {
       content: '✔';
-      color: #34d399;
+      color: #ff6a1a;
       font-weight: bold;
     }
 
@@ -1125,8 +1319,9 @@
     }
 
     .ppt-nav-btn:hover {
-      background: rgba(59, 130, 246, 0.8);
-      border-color: #3b82f6;
+      background: rgba(255, 106, 26, 0.85);
+      border-color: #ff6a1a;
+      color: #190b03;
     }
 
     .ppt-prev { left: 24px; }
@@ -1134,7 +1329,7 @@
 
     .ppt-bottom-strip {
       padding: 12px 24px;
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(5, 7, 11, 0.92);
       display: flex;
       align-items: center;
       gap: 10px;
@@ -1152,11 +1347,11 @@
       transition: all 0.2s;
       flex-shrink: 0;
       overflow: hidden;
-      background: #1e293b;
+      background: #18181c;
     }
 
     .ppt-strip-thumb.active {
-      border-color: #3b82f6;
+      border-color: #ff6a1a;
       opacity: 1;
       transform: scale(1.05);
     }
@@ -1172,7 +1367,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(5, 7, 11, 0.72);
       backdrop-filter: blur(6px);
       z-index: 999999;
       align-items: center;
@@ -1185,7 +1380,7 @@
     }
 
     .modal-box {
-      background: white;
+      background: var(--bg-white);
       border-radius: 20px;
       width: 100%;
       max-width: 480px;
@@ -1234,7 +1429,7 @@
 
     .form-group input:focus, .form-group textarea:focus {
       border-color: var(--primary-light);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+      box-shadow: var(--focus-ring);
     }
 
     /* 반응형 스타일 */
@@ -1264,7 +1459,54 @@
       }
       .ppt-slide-text-side h2 { font-size: 22px; }
     }
-  </style>
+  
+    ::selection { background: rgba(255, 106, 26, 0.28); color: #fff; }
+    html[data-theme="light"] ::selection { color: #190b03; }
+    :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 7px; }
+
+    .section-alt { background: var(--bg-white); }
+    .media-tag-blue { background: var(--media-blue-bg) !important; color: var(--media-blue-text) !important; }
+    .media-tag-green { background: var(--media-green-bg) !important; color: var(--media-green-text) !important; }
+
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      padding: 4px;
+      background: var(--toggle-bg);
+      border: 1px solid var(--line2);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      flex: none;
+    }
+    .theme-toggle button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 999px;
+      line-height: 1;
+      transition: background .2s, color .2s, box-shadow .2s;
+      white-space: nowrap;
+    }
+    .theme-toggle button[aria-pressed="true"] {
+      background: var(--grad-primary);
+      color: var(--on-primary);
+      box-shadow: 0 7px 18px rgba(255, 106, 26, 0.25);
+    }
+    .theme-toggle button:hover:not([aria-pressed="true"]) {
+      color: var(--text-main);
+    }
+
+    @media (max-width: 900px) {
+      .theme-toggle { padding: 3px; }
+      .theme-toggle button { padding: 7px 10px; font-size: 12px; }
+    }
+</style>
 </head>
 <body>
 
@@ -1283,6 +1525,10 @@
           <span>슬라이드 발표 모드 (PPT)</span>
         </button>
         <button class="btn-cta-header" onclick="openModal('consult')">상담 신청</button>
+        <div class="theme-toggle" role="group" aria-label="화면 색상 전환">
+          <button type="button" id="btn-light" data-theme-set="light" aria-pressed="false">화이트</button>
+          <button type="button" id="btn-dark" data-theme-set="dark" aria-pressed="true">블랙</button>
+        </div>
       </div>
     </div>
   </header>
@@ -1388,7 +1634,7 @@
   </section>
 
   <!-- 3. 개인 투자자가 실패하는 이유 vs EX차트 솔루션 -->
-  <section style="background: white;">
+  <section class="section-alt">
     <div class="container">
       <div class="section-badge">CHAPTER 02</div>
       <h2 class="section-title">왜 95%의 개인 투자자는<br>코인 시장에서 눈물을 흘릴까요?</h2>
@@ -1515,7 +1761,7 @@
   </section>
 
   <!-- 5. 복리의 마법 인터랙티브 계산기 섹션 -->
-  <section id="compound-section" style="background: white;">
+  <section id="compound-section" class="section-alt">
     <div class="container">
       <div class="section-badge">CHAPTER 04</div>
       <h2 class="section-title">작은 수익이 만드는 기적,<br>복복리(複複利)의 마법</h2>
@@ -1619,7 +1865,7 @@
 
         <div class="media-card">
           <div class="media-tag-wrapper">
-            <span class="media-tag" style="background: #e0f2fe; color: #0284c7;">한국경제TV</span>
+            <span class="media-tag media-tag-blue">한국경제TV</span>
             <span style="font-size: 12px; color: var(--text-muted);">보도 및 컨벤션</span>
           </div>
           <div class="media-body">
@@ -1632,7 +1878,7 @@
 
         <div class="media-card">
           <div class="media-tag-wrapper">
-            <span class="media-tag" style="background: #ecfdf5; color: #059669;">핀테크 투데이</span>
+            <span class="media-tag media-tag-green">핀테크 투데이</span>
             <span style="font-size: 12px; color: var(--text-muted);">언론 기사</span>
           </div>
           <div class="media-body">
@@ -1647,7 +1893,7 @@
   </section>
 
   <!-- 7. 사업설명회 15장 슬라이드 갤러리 섹션 -->
-  <section style="background: white;">
+  <section class="section-alt">
     <div class="container">
       <div class="section-badge">CHAPTER 06</div>
       <h2 class="section-title">사업설명회 15장 슬라이드 둘러보기</h2>
@@ -1659,7 +1905,7 @@
       <div class="gallery-preview">
         <!-- 15개 슬라이드 썸네일 -->
         <div class="slide-thumb-card" onclick="openPptMode(0)">
-          <img src="assets/slide_01.png" alt="슬라이드 1" onerror="this.src='https://placehold.co/400x250/1e40af/ffffff?text=Slide+01'">
+          <img src="assets/slide_01.png" alt="슬라이드 1" onerror="this.src='https://placehold.co/400x250/09090b/ff6a1a?text=Slide+01'">
           <div class="slide-thumb-caption">
             <span>01. 표지 및 개요</span>
             <span>클릭 🔍</span>
@@ -1667,7 +1913,7 @@
         </div>
 
         <div class="slide-thumb-card" onclick="openPptMode(1)">
-          <img src="assets/slide_02.png" alt="슬라이드 2" onerror="this.src='https://placehold.co/400x250/1e40af/ffffff?text=Slide+02'">
+          <img src="assets/slide_02.png" alt="슬라이드 2" onerror="this.src='https://placehold.co/400x250/09090b/ff6a1a?text=Slide+02'">
           <div class="slide-thumb-caption">
             <span>02. 시대의 흐름</span>
             <span>클릭 🔍</span>
@@ -1675,7 +1921,7 @@
         </div>
 
         <div class="slide-thumb-card" onclick="openPptMode(2)">
-          <img src="assets/slide_03.png" alt="슬라이드 3" onerror="this.src='https://placehold.co/400x250/1e40af/ffffff?text=Slide+03'">
+          <img src="assets/slide_03.png" alt="슬라이드 3" onerror="this.src='https://placehold.co/400x250/09090b/ff6a1a?text=Slide+03'">
           <div class="slide-thumb-caption">
             <span>03. 돈의 역사</span>
             <span>클릭 🔍</span>
@@ -1683,7 +1929,7 @@
         </div>
 
         <div class="slide-thumb-card" onclick="openPptMode(3)">
-          <img src="assets/slide_04.png" alt="슬라이드 4" onerror="this.src='https://placehold.co/400x250/1e40af/ffffff?text=Slide+04'">
+          <img src="assets/slide_04.png" alt="슬라이드 4" onerror="this.src='https://placehold.co/400x250/09090b/ff6a1a?text=Slide+04'">
           <div class="slide-thumb-caption">
             <span>04. 가상자산의 본질</span>
             <span>클릭 🔍</span>
@@ -1691,7 +1937,7 @@
         </div>
 
         <div class="slide-thumb-card" onclick="openPptMode(4)">
-          <img src="assets/slide_05.png" alt="슬라이드 5" onerror="this.src='https://placehold.co/400x250/1e40af/ffffff?text=Slide+05'">
+          <img src="assets/slide_05.png" alt="슬라이드 5" onerror="this.src='https://placehold.co/400x250/09090b/ff6a1a?text=Slide+05'">
           <div class="slide-thumb-caption">
             <span>05. 개인의 실패 원인</span>
             <span>클릭 🔍</span>
@@ -1699,7 +1945,7 @@
         </div>
 
         <div class="slide-thumb-card" onclick="openPptMode(5)">
-          <img src="assets/slide_06.png" alt="슬라이드 6" onerror="this.src='https://placehold.co/400x250/1e40af/ffffff?text=Slide+06'">
+          <img src="assets/slide_06.png" alt="슬라이드 6" onerror="this.src='https://placehold.co/400x250/09090b/ff6a1a?text=Slide+06'">
           <div class="slide-thumb-caption">
             <span>06. AI 차트의 등장</span>
             <span>클릭 🔍</span>
@@ -1707,7 +1953,7 @@
         </div>
 
         <div class="slide-thumb-card" onclick="openPptMode(6)">
-          <img src="assets/slide_07.png" alt="슬라이드 7" onerror="this.src='https://placehold.co/400x250/1e40af/ffffff?text=Slide+07'">
+          <img src="assets/slide_07.png" alt="슬라이드 7" onerror="this.src='https://placehold.co/400x250/09090b/ff6a1a?text=Slide+07'">
           <div class="slide-thumb-caption">
             <span>07. 시그널 신호등</span>
             <span>클릭 🔍</span>
@@ -1715,7 +1961,7 @@
         </div>
 
         <div class="slide-thumb-card" onclick="openPptMode(7)">
-          <img src="assets/slide_08.png" alt="슬라이드 8" onerror="this.src='https://placehold.co/400x250/1e40af/ffffff?text=Slide+08'">
+          <img src="assets/slide_08.png" alt="슬라이드 8" onerror="this.src='https://placehold.co/400x250/09090b/ff6a1a?text=Slide+08'">
           <div class="slide-thumb-caption">
             <span>08. 고야 라인 분석</span>
             <span>클릭 🔍</span>
@@ -1723,7 +1969,7 @@
         </div>
 
         <div class="slide-thumb-card" onclick="openPptMode(8)">
-          <img src="assets/slide_09.png" alt="슬라이드 9" onerror="this.src='https://placehold.co/400x250/1e40af/ffffff?text=Slide+09'">
+          <img src="assets/slide_09.png" alt="슬라이드 9" onerror="this.src='https://placehold.co/400x250/09090b/ff6a1a?text=Slide+09'">
           <div class="slide-thumb-caption">
             <span>09. 안전 자산 구조</span>
             <span>클릭 🔍</span>
@@ -1731,7 +1977,7 @@
         </div>
 
         <div class="slide-thumb-card" onclick="openPptMode(9)">
-          <img src="assets/slide_10.png" alt="슬라이드 10" onerror="this.src='https://placehold.co/400x250/1e40af/ffffff?text=Slide+10'">
+          <img src="assets/slide_10.png" alt="슬라이드 10" onerror="this.src='https://placehold.co/400x250/09090b/ff6a1a?text=Slide+10'">
           <div class="slide-thumb-caption">
             <span>10. 언론/방송 공신력</span>
             <span>클릭 🔍</span>
@@ -1739,7 +1985,7 @@
         </div>
 
         <div class="slide-thumb-card" onclick="openPptMode(10)">
-          <img src="assets/slide_11.png" alt="슬라이드 11" onerror="this.src='https://placehold.co/400x250/1e40af/ffffff?text=Slide+11'">
+          <img src="assets/slide_11.png" alt="슬라이드 11" onerror="this.src='https://placehold.co/400x250/09090b/ff6a1a?text=Slide+11'">
           <div class="slide-thumb-caption">
             <span>11. 복리의 마법</span>
             <span>클릭 🔍</span>
@@ -1747,9 +1993,33 @@
         </div>
 
         <div class="slide-thumb-card" onclick="openPptMode(11)">
-          <img src="assets/slide_12.png" alt="슬라이드 12" onerror="this.src='https://placehold.co/400x250/1e40af/ffffff?text=Slide+12'">
+          <img src="assets/slide_12.png" alt="슬라이드 12" onerror="this.src='https://placehold.co/400x250/09090b/ff6a1a?text=Slide+12'">
           <div class="slide-thumb-caption">
             <span>12. 초보자 병아리반</span>
+            <span>클릭 🔍</span>
+          </div>
+        </div>
+
+        <div class="slide-thumb-card" onclick="openPptMode(12)">
+          <img src="assets/slide_13.png" alt="슬라이드 13" onerror="this.src='https://placehold.co/400x250/09090b/ff6a1a?text=Slide+13'">
+          <div class="slide-thumb-caption">
+            <span>13. 구독 패키지</span>
+            <span>클릭 🔍</span>
+          </div>
+        </div>
+
+        <div class="slide-thumb-card" onclick="openPptMode(13)">
+          <img src="assets/slide_14.png" alt="슬라이드 14" onerror="this.src='https://placehold.co/400x250/09090b/ff6a1a?text=Slide+14'">
+          <div class="slide-thumb-caption">
+            <span>14. 경제적 자유</span>
+            <span>클릭 🔍</span>
+          </div>
+        </div>
+
+        <div class="slide-thumb-card" onclick="openPptMode(14)">
+          <img src="assets/slide_15.png" alt="슬라이드 15" onerror="this.src='https://placehold.co/400x250/09090b/ff6a1a?text=Slide+15'">
+          <div class="slide-thumb-caption">
+            <span>15. 지금 바로 시작해 보세요!</span>
             <span>클릭 🔍</span>
           </div>
         </div>
@@ -1818,7 +2088,7 @@
       </div>
 
       <div class="ppt-top-actions">
-        <span style="font-size: 13px; color: #94a3b8; margin-right: 8px;">키보드 [←] [→] 로 이동 가능</span>
+        <span style="font-size: 13px; color: var(--text-muted); margin-right: 8px;">키보드 [←] [→] 로 이동 가능</span>
         <button class="btn-close-ppt" onclick="closePptMode()">✕ 웹페이지로 복귀</button>
       </div>
     </div>
@@ -1831,7 +2101,7 @@
       <div class="ppt-slide-container">
         <!-- 좌측: 슬라이드 원본 이미지 -->
         <div class="ppt-slide-img-side">
-          <img id="ppt-current-img" src="assets/slide_01.png" alt="PPT 슬라이드" onerror="this.src='https://placehold.co/800x500/1e40af/ffffff?text=EX+AI+Slide'">
+          <img id="ppt-current-img" src="assets/slide_01.png" alt="PPT 슬라이드" onerror="this.src='https://placehold.co/800x500/09090b/ff6a1a?text=EX+AI+Slide'">
         </div>
 
         <!-- 우측: 발표 대본 및 핵심 포인트 설명 -->
@@ -2089,7 +2359,7 @@
       const imgElem = document.getElementById('ppt-current-img');
       imgElem.src = data.img;
       imgElem.onerror = function() {
-        this.src = `https://placehold.co/800x500/1e40af/ffffff?text=Slide+${currentSlideIndex + 1}`;
+        this.src = `https://placehold.co/800x500/09090b/ff6a1a?text=Slide+${currentSlideIndex + 1}`;
       };
 
       const pointsList = document.getElementById('ppt-slide-points');
@@ -2140,7 +2410,7 @@
           const img = document.createElement('img');
           img.src = s.img;
           img.onerror = function() {
-            this.src = `https://placehold.co/100x60/1e40af/ffffff?text=${idx+1}`;
+            this.src = `https://placehold.co/100x60/09090b/ff6a1a?text=${idx+1}`;
           };
           div.appendChild(img);
           strip.appendChild(div);
@@ -2231,6 +2501,33 @@
     window.onload = function() {
       calculateCompound();
     };
+  </script>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeColor = document.getElementById('themeColor');
+      var btnLight = document.getElementById('btn-light');
+      var btnDark = document.getElementById('btn-dark');
+      if (!btnLight || !btnDark) return;
+
+      function currentTheme() {
+        return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      }
+
+      function applyTheme(theme) {
+        if (theme !== 'light' && theme !== 'dark') theme = 'dark';
+        root.setAttribute('data-theme', theme);
+        try { localStorage.setItem('ex-theme', theme); } catch (e) {}
+        if (themeColor) themeColor.setAttribute('content', theme === 'light' ? '#f4f1eb' : '#09090b');
+        btnLight.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+        btnDark.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+      }
+
+      applyTheme(currentTheme());
+      btnLight.addEventListener('click', function () { applyTheme('light'); });
+      btnDark.addEventListener('click', function () { applyTheme('dark'); });
+    })();
   </script>
 </body>
 </html>
